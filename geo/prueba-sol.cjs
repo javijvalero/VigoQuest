@@ -26,7 +26,7 @@ const {chromium}=require('playwright-core')
   await p.click('#continue')
  }
  await shot('Luces')
- await p.click('#route');await p.click('#light')
+ await p.click('#route');await p.click('[data-tab="1"]');await p.click('#light')
  await p.click('#route');await p.click('#startSol');await p.click('#goSol')
  const next=await p.evaluate(()=>+localStorage.getItem('sol-round'))
  for(let i=0;i<3;i++)if(solPuzzle(i,next).problem===solPuzzle(i,seed).problem)throw Error('Repeat')

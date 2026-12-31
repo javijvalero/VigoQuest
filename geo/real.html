@@ -8,7 +8,7 @@ button,a,dialog,#pad{pointer-events:auto;cursor:pointer}button:active,button:hov
 small{font:bold 11px Arial;letter-spacing:1.55px;color:#75efce;text-transform:uppercase}
 h1{font-size:23px;margin:6px 0}#stats{font-size:14px;color:#d7e4f0;font-weight:500}#top,#bottom{display:flex;gap:7px;position:absolute;right:3%;flex-wrap:wrap;justify-content:end;max-width:49%}#top{top:24px}#bottom{bottom:42px}
 #map{position:absolute;left:3%;bottom:42px;width:185px;border-radius:50%;border:4px solid white;box-shadow:0 4px 18px #091c3c77}
-#message{position:absolute;bottom:115px;left:50%;transform:translateX(-50%);text-align:center;max-width:80%;color:var(--yellow)}
+#message{pointer-events:none;position:absolute;bottom:115px;left:50%;transform:translateX(-50%);text-align:center;max-width:80%;color:var(--yellow)}
 #credits{position:absolute;bottom:0;background:#071e32df;width:100%;font-size:12px;text-align:center;padding:5px}
 dialog{background:var(--dark);border:none;border-radius:22px;color:white;width:min(94vw,480px);max-height:90dvh;overflow:auto;touch-action:pan-y;padding:24px}
 dialog::backdrop{background:#03163077;backdrop-filter:blur(4px)}dialog button{background:#26435e;margin:4px 0;width:100%}dialog p{line-height:1.5}#dismiss{float:right;width:auto;padding:6px 12px}
@@ -17,14 +17,42 @@ dialog::backdrop{background:#03163077;backdrop-filter:blur(4px)}dialog button{ba
 @media(pointer:coarse),(max-width:800px){#pad{display:grid}button,.panel{padding:10px;font-size:13px}#top{top:10px;max-width:40%}#place{top:10px;max-width:53%}#logo{font-size:20px;margin-bottom:6px}h1{font-size:16px}#stats,#credits{font-size:11px}#map{width:102px;bottom:176px}#message{bottom:30%;font-size:13px}#bottom{bottom:52px;max-width:48%}small{font-size:9px}}
 @media(max-height:500px){#map{display:none}#message{bottom:28%;max-width:45%}#pad{bottom:28px}#bottom{bottom:32px}}
 [hidden]{display:none!important}
+#balance{display:block;color:#ffdf57;font-size:13px;margin-top:5px}
+#cue{pointer-events:none;position:absolute;top:24%;left:50%;transform:translateX(-50%);background:var(--yellow);padding:10px 16px;color:#0b243c;font-weight:900;border-radius:20px;text-align:center}
+dialog{background:linear-gradient(155deg,#173b56,#0a1c30 66%);box-shadow:0 12px 60px #03163099;border:1px solid #ffffff30}
+dialog h2{margin:6px 0 14px}#phone h2 b{font-size:15px;display:inline-block;margin-left:12px}
+#phone nav{display:flex;gap:5px}#phone nav button,#leave{font-size:13px;padding:10px 4px;border-radius:10px}
+#atlas{position:relative;margin:10px 0 14px}
+#atlas canvas{display:block;width:100%;border-radius:14px;background:#1a4460}
+#phone .pin,.job i{color:#12223b;background:#ffdd4a;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-style:normal;font-size:15px;font-weight:900;flex:none}
+#phone .pin{position:absolute;transform:translate(-50%,-50%);padding:0;margin:0;border:2px solid white;box-shadow:0 2px 6px #0009}
+#phone .pin:hover{background:#75efce;z-index:2}
+.job{display:flex;align-items:center;text-align:left;gap:11px;padding:11px;background:#ffffff10;border:1px solid #ffffff18;font-size:14px}
+.job:hover{background:#2c536d;color:white}
+.job strong{margin-left:auto;text-align:right;font-size:12px;color:#75efce}
+.job em{display:block;color:#bed3e5;font:normal 12px "Segoe UI",sans-serif;margin-top:3px}
+#codes{font:bold 17px monospace;line-height:1.9;color:var(--yellow);overflow-wrap:anywhere}
+.note{font-size:12px;color:#bad3e6}.lesson{padding:14px 0;border-bottom:1px solid #ffffff32}summary{cursor:pointer;font-weight:700}
+dialog.arcade{padding:0;border:0;width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0}
+.arcade iframe{display:block;width:100%;height:100dvh;border:0}
+.arcade #dismiss{display:none}#exitArcade{position:absolute;bottom:6px;left:8px;width:auto;padding:8px;font-size:12px}
+@media(max-width:500px){dialog{padding:14px}.job{font-size:12px;gap:7px;padding:8px}.job em,.job strong{font-size:11px}#phone .pin{width:24px;height:24px;font-size:12px}#cue{top:29%}#bottom{max-width:52%}}
+.switchMission{background:transparent;color:#9bead8;box-shadow:none;padding:9px}
+#phone .note{margin:4px 0}
+#phone .job{padding-block:9px}
+@media(min-width:700px){dialog:has(#phone){max-height:96dvh}}
+#phone .pin.current{outline:3px solid #78ffe4}
+#phone .pin:hover{cursor:pointer}
+#phone .job.current{border-color:#75efce}
+@media(max-height:500px){#cue{top:8%;font-size:12px;padding:8px}#bottom{max-width:60%}}
 </style>
 <body><canvas id="view"></canvas>
 <div id="hud">
-<div id="place"><div id="logo">VIGO<b>QUEST</b></div><div class="panel"><small id="zone">Vigo real · 3 km²</small><h1 id="street">Porta do Sol</h1><div id="stats"></div></div></div>
+<div id="place"><div id="logo">VIGO<b>QUEST</b></div><div class="panel"><small id="zone">Vigo real · 3 km²</small><h1 id="street">Porta do Sol</h1><div id="stats"></div><b id="balance"></b></div></div>
 <div id="top"><button id="mode" class="gold">Bajar a la calle</button><button id="places">Lugares</button><button id="help">?</button></div>
 <canvas id="map" width="360" height="360"></canvas><div id="pad"><span></span></div>
-<div id="bottom"><button id="route" class="gold">Misiones</button><button id="ride">Bici · B</button><button id="jump">Saltar</button><button id="sprint">Turbo</button><button id="guided" hidden>Avanzar</button></div>
-<div id="message" class="panel" hidden></div>
+<div id="bottom"><button id="interact" hidden></button><button id="route" class="gold">Móvil · Misiones</button><button id="ride">Bici · B</button><button id="jump">Saltar</button><button id="spin" hidden>360° · X</button><button id="flip" hidden>Mortal · F</button><button id="restart" hidden>Reiniciar</button><button id="sprint">Turbo</button><button id="guided" hidden>Avanzar</button></div>
+<div id="cue" hidden></div><div id="message" class="panel" hidden></div>
 <div id="credits">Fuente de los datos: <a href="https://mapas-vigo.opendata.arcgis.com/" target="_blank" rel="noopener">Ayuntamiento de Vigo</a> · Ortofotos PNOA y MDT © IGN–CNIG · <a id="info" href="#">Fuentes y fechas</a></div>
-</div><dialog><button id="dismiss">×</button><section></section></dialog>
+</div><dialog><button aria-label="Cerrar" id="dismiss">×</button><section></section></dialog>
 <script>/*GAME*/</script></body></html>

@@ -6,4 +6,4 @@ function bundle(source,template,file,define={}){
 }
 const arcade=bundle('game.js','base.html','Orbita.html')
 bundle('vigo.js','vigo-base.html','Vigo.html',{ARCADE_HTML:JSON.stringify(arcade)})
-fs.copyFileSync('Vigo.html','index.html')
+fs.writeFileSync('index.html','<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Vigo Quest</title><meta http-equiv="refresh" content="0;url=VigoReal.html"><a href="VigoReal.html">Entrar en Vigo Quest</a></html>')

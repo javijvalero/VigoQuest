@@ -6,7 +6,7 @@ const {chromium}=require('playwright-core')
  p.on('pageerror',e=>console.error(e));p.on('console',m=>{if(m.type()==='error')console.error(m.text().slice(-800))})
  await p.goto(require('url').pathToFileURL('VigoReal.html').href)
  const shot=async n=>{await p.waitForTimeout(1200);await p.screenshot({path:'prueba'+n+'.png'});console.log(await p.locator('#place').innerText())}
- await shot('Aire')
+ await p.keyboard.press('v');await shot('Aire')
  await p.locator('#places').click()
  await p.locator('[data-site="6"]').click()
  await shot('Simeon')

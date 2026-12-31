@@ -2,13 +2,22 @@
 
 [Jugar a Vigo real](https://javijvalero.github.io/VigoQuest/VigoReal.html) · [Cartografía, LiDAR y recorrido](geo/README.md)
 
-En Lugares, elige Edificio Simeón y arrastra para mirar alrededor. En Misiones elige Luces de Porta do Sol para resolver tres problemas de radicales a pie o Bajada de Carral para practicar notación científica camino del muelle.
+Desde el botón Móvil · Misiones o la tecla M puedes elegir cualquier misión en el mapa o en la lista, sin requisitos previos. Puedes cambiar de actividad en cualquier momento. En la recreativa, vuelve a Vigo con el botón inferior. El inventario y los avances se guardan por navegador y origen. Las partidas locales y las de GitHub Pages usan almacenamientos distintos.
 
-[Guía de la ciudad y controles para móvil](VIGO.md)
+| Misión | Objetivo | Créditos |
+|---|---|---|
+| Luces de Porta do Sol | Tres mediciones con radicales. Desbloquea el atardecer en Inventario. | 300 la primera vez |
+| Bajada de Carral | Cinco controles y un desnivel en notación científica. | 200 la primera vez |
+| El contenedor perdido | Señal, valla, salto al bloque, potencias, truco de BMX, carga y entrega. | 500 por entrega |
+| Órbita | Pilota la nave de la recreativa y resuelve seis ejercicios. | 150 la primera vez |
 
-Abre index.html en un navegador con WebGL 2. Habla con Leo en Porta do Sol para iniciar el encargo. Resuelve tres problemas de números reales y supera dos pruebas de parkour y BMX para recuperar el albarán. El resultado de las potencias determina qué acrobacia debes realizar. El progreso se guarda localmente.
+Usa Avanzar o W. Para el salto de precisión pulsa Espacio o Saltar tras la valla. Espera al despegue de la bici y pulsa X para un giro o F para un mortal. El signo del exponente indica el truco. Puedes repetir una prueba sin repetir la pregunta. La pestaña Academia incluye las reglas. Las pistas también están en Lugares → Pistas del puerto.
 
-Para publicar en GitHub Pages sirve la raíz de la rama principal. El archivo index.html incluye los recursos y la recreativa. Para regenerarlo ejecuta npm ci y npm run build. Las pruebas se ejecutan con npm test y requieren Chrome.
+El mapa permite viajar directamente. Al reanudar vuelves al último control o terminal completado. Órbita conserva la última etapa resuelta. Los guardados antiguos de la campaña, Órbita y Luces se reconocen automáticamente. La versión anterior de Carral no guardaba la clave.
+
+GitHub Pages sirve index.html que abre VigoReal.html. Para jugar sin conexión descarga solo VigoReal.html y ábrelo con WebGL 2. La [campaña clásica](Vigo.html?clasico) queda disponible como referencia.
+
+Para reconstruir instala las dependencias con npm ci y sigue [las instrucciones cartográficas](geo/README.md). Ejecuta npm run build antes de npm run build:geo para actualizar la recreativa integrada. npm test comprueba el juego clásico y la recreativa. npm run test:geo comprueba Carral, Luces y la integración del móvil en Chrome.
 
 # Órbita · Matemáticas de 4.º de ESO
 

@@ -1,10 +1,10 @@
 # Vigo Quest · Cartografía y modelo de Vigo
 
-Abre [VigoReal.html](../VigoReal.html) en Chrome o Edge con WebGL 2. La descarga de datos se hace al construir el archivo. Después funciona sin conexión. Es una versión de exploración que comparte el personaje, el control por inclinación y las físicas con [la campaña original](../Vigo.html). Los dos juegos conservan sus propios retos.
+Abre [VigoReal.html](../VigoReal.html) en Chrome o Edge con WebGL 2. La descarga de datos se hace al construir el archivo. Después funciona sin conexión. Es una versión de exploración que comparte el personaje, el control por inclinación y las físicas con [la campaña original](../Vigo.html). El móvil reúne las cuatro misiones, el inventario y la Academia.
 
 ## Recorrido
 
-Selecciona «Lugares» para saltar entre diez puntos. Arrastra para girar, usa la rueda para acercar la vista y V para alternar aire y calle. Usa WASD o joystick, B para montar en bici, Espacio para saltar, C para derrapar, F y X para hacer trucos. El botón ? permite activar la inclinación.
+Selecciona «Lugares» para saltar entre los lugares destacados. Arrastra para girar, usa la rueda para acercar la vista y V para alternar aire y calle. Usa WASD o joystick, B para montar en bici, Espacio para saltar, C para derrapar, F y X para hacer trucos. El botón ? permite activar la inclinación.
 
 «Misiones → Bajada de Carral» comienza en Porta do Sol. Mantén W o pulsa Avanzar. El avance recto orienta al jugador hacia el siguiente tramo. Puedes cambiar de dirección manualmente. Baja por los cinco controles hasta Montero Ríos. El ejercicio utiliza las cotas del modelo redondeadas al metro y pide expresar el desnivel en notación científica cambiando de unidad. La clave es local y no se sincroniza con la campaña.
 
