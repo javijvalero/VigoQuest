@@ -173,12 +173,12 @@ export function city(scene){
    for(let j=0;j<ring.length;j++){
     const [x,z]=ring[j],[a,d]=ring[(j+1)%ring.length],w=Math.hypot(a-x,d-z)
     if(w<.03)continue
-    const n=w<1.6?.02:Math.max(1,Math.round(w/(front?4:3.25)))
+    const n=w<1.6&&id!==890?.02:Math.max(1,Math.round(w/(front?4:3.25)))
     const steps=sample?2**Math.max(0,Math.ceil(Math.log2(w/4))):1
-    const store=sample&&!front&&id%4===0&&w>5&&h>9&&Math.hypot(x+115,z-130)<60
+    const store=sample&&!front&&id%4===0&&id!==908&&w>5&&h>9&&Math.hypot(x+115,z-130)<60
     const sill=store?Math.min(Math.max(elevation(x,z),elevation(a,d))+4,Math.min(height(x,z),height(a,d))-2):low
     for(let k=0;k<steps;k++)for(const ground of store?[false,true]:[false]){
-     const walls=ground?shop:sample&&!front&&id%3===0?gallery:plain
+     const walls=ground?shop:sample&&!front&&(id===730||id===728||id%3===0&&id!==908)?gallery:plain
      for(const [u,v] of [[0,0],[1,0],[1,1],[0,0],[1,1],[0,1]]){
       const f=(k+u)/steps,X=x+(a-x)*f,Z=z+(d-z)*f
       const Y=ground?(v?sill:low):(v?height(X,Z):sill)

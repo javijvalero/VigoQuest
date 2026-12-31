@@ -2,7 +2,7 @@
 
 [Jugar a Vigo real](https://javijvalero.github.io/VigoQuest/VigoReal.html) · [Cartografía, LiDAR y recorrido](geo/README.md)
 
-En Lugares, elige Edificio Simeón y arrastra para mirar alrededor. Reto · Carral inicia la bajada en bici con un ejercicio de notación científica.
+En Lugares, elige Edificio Simeón y arrastra para mirar alrededor. En Misiones elige Luces de Porta do Sol para resolver tres problemas de radicales a pie o Bajada de Carral para practicar notación científica camino del muelle.
 
 [Guía de la ciudad y controles para móvil](VIGO.md)
 

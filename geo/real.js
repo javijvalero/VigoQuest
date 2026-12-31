@@ -1,3 +1,5 @@
+import {plaza,axis} from './plaza.js'
+import {solPuzzle,nextSeed} from './retos.js'
 import * as T from 'three'
 import {actors} from '../avatar.js'
 import {freshMotion,requestTrick,tick} from '../freestyle.js'
@@ -10,7 +12,18 @@ const resize=()=>{gl.setPixelRatio(Math.min(1.35,devicePixelRatio));gl.setSize(i
 window.onresize=resize;resize()
 scene.background=new T.Color(0xa6d7ef);scene.fog=new T.Fog(0xc9e3ef,450,1900)
 const sun=new T.DirectionalLight(0xfff0d7,1.8);sun.position.set(-5,8,2)
-scene.add(new T.HemisphereLight(0xe4f6ff,0xffeddb,1.65),sun)
+const sky=new T.HemisphereLight(0xe4f6ff,0xffeddb,1.65)
+scene.add(sky,sun)
+let dusk=false
+function lighting(on){
+ dusk=on
+ scene.background.set(on?0x766aa0:0xa6d7ef)
+ scene.fog.color.set(on?0xe99d87:0xc9e3ef)
+ sun.intensity=on?.78:1.8
+ sun.color.set(on?0xffad74:0xfff0d7)
+ sky.intensity=on?.84:1.65
+ sky.color.set(on?0xabbaff:0xe4f6ff)
+}
 city(scene)
 function group(p,x=0,y=0,z=0){const g=new T.Group();p.add(g);g.position.set(x,y,z);return g}
 function mesh(shape){return(p,c,x,y,z,w,h,d)=>{let o=new T.Mesh(shape,new T.MeshStandardMaterial({color:c,flatShading:true}));o.position.set(x,y,z);o.scale.set(w,h,d);p.add(o);return o}}
@@ -21,28 +34,35 @@ function line(p,c,a,b,d){
  obj.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),end.sub(start).normalize())
 }
 const {hero,bike}=actors({scene,group,box,oval,line,pole})
-// Symbolic landmark near the plaza centre, not a surveyed sculpture.
-const sir=group(scene,-135,elevation(-135,121),121)
-sir.rotation.y=-.24
-box(sir,0xc0ad99,0,.12,0,3,.32,2)
-for(const x of [-.69,.69])box(sir,0x92877a,x,4.9,0,.64,9.8,.89)
-oval(sir,0x497678,0,9.9,0,4,.93,1.14)
-oval(sir,0x497678,1.62,10.43,0,.84,.9,.9)
-for(const z of [-.48,.48])line(sir,0x497678,[-1.42,9.8,0],[-2.65,10.94,z],.41)
+const sol=plaza(scene)
+let unlocked=false
+try{unlocked=!!localStorage.getItem('vigo-sol-key')}catch{}
 const shadow=new T.Mesh(new T.CircleGeometry(.59,20),new T.MeshBasicMaterial({transparent:true,opacity:.32,color:0x001124}))
 shadow.rotation.x=-Math.PI/2;scene.add(shadow)
-const sites=[['Porta do Sol',-141,116,-1.34],['Praza da Constitución',-202,53,-.25],['Rúa do Príncipe',50,229,-2.05],['Policarpo Sanz',0,153,-1.78],['Rúa Carral',-78,72,.17],['Montero Ríos',-60,-157,-1.5],['Edificio Simeón',-99,123,2.69]]
-const route=[[-141,116],[-112,123],[-97,126],[-96,115],[-80,82],[-78,72],[-81,58],[-87,13],[-91,-15],[-101,-81],[-106,-116],[-107,-153]]
-const controls=[2,5,8,10,11]
-const markers=group(scene),path=[]
+const sites=[['Porta do Sol',-141,116,-1.34],['Praza da Constitución',-202,53,-.25],['Rúa do Príncipe',50,229,-2.05],['Policarpo Sanz',0,153,-1.78],['Rúa Carral',-78,72,.17],['Montero Ríos',-60,-157,-1.5],['Edificio Simeón',-99,123,2.69],['O Sireno',-123,125,-1.99],['Segunda República',-115.1,136,2.686],['Terrazas',-151,114,-.98]]
+const carral=[[-141,116],[-112,123],[-97,126],[-96,115],[-80,82],[-78,72],[-81,58],[-87,13],[-91,-15],[-101,-81],[-106,-116],[-107,-153]]
+const walk=[[-155,114],[-140,115],[-125,122],[-106,128],[-113,132],axis(-5),axis(0),axis(12),axis(25),axis(41)]
+let route=carral,controls=[2,5,8,10,11],seed=0
+function setupRoute(inPlaza){
+ route=inPlaza?walk:carral
+ controls=inPlaza?[1,3,9]:[2,5,8,10,11]
+ trail.geometry.dispose()
+ trail.geometry=makePath()
+}
+function makePath(){
+ const path=[]
+
 for(let i=1;i<route.length;i++){
  const [x,z]=route[i-1],[a,b]=route[i],n=Math.ceil(Math.hypot(a-x,b-z)/3)
  for(let j=0;j<n;j++){
   const u=x+(a-x)*j/n,v=z+(b-z)*j/n
-  path.push(new T.Vector3(u,elevation(u,v)+.18,v))
+  path.push(new T.Vector3(u,elevation(u,v)+(sol.lane(u,v).on?.34:.18),v))
  }
 }
-markers.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(path),220,.115,5),new T.MeshBasicMaterial({color:0x00ffca})))
+return new T.TubeGeometry(new T.CatmullRomCurve3(path),220,.115,5)
+}
+const markers=group(scene),trail=new T.Mesh(makePath(),new T.MeshBasicMaterial({color:0x00ffca}))
+markers.add(trail)
 const flag=new T.Mesh(new T.OctahedronGeometry(1.05),new T.MeshBasicMaterial({color:0xffcc00}))
 markers.add(flag)
 const targetRing=new T.Mesh(new T.RingGeometry(3.55,3.98,48),new T.MeshBasicMaterial({color:0xffcb22,side:T.DoubleSide}))
@@ -67,31 +87,70 @@ function view(v){
  m=freshMotion();pos.y=elevation(pos.x,pos.z);m.angle=yaw
 }
 function place(i,air){
- const [,x,z,a]=sites[i];pos.set(x,elevation(x,z),z);yaw=air?-.24:a;range=370;pitch=i===6?1.39:.66
+ const [,x,z,a]=sites[i];pos.set(x,elevation(x,z),z);yaw=air?-.24:a;range=370;pitch=i===6?1.39:i===7?1.14:i===8?1.05:i===9?.96:.66
  view(air);nextMap=0
 }
 $('#places').onclick=()=>{
  menu('<h2>Explorar Vigo</h2>'+sites.map(([name,x,z],i)=>'<button data-site="'+i+'">'+name+' · '+Math.round(elevation(x,z))+' m</button>').join('')+'<p>Al elegir lugar se sale del reto.</p><a href="Vigo.html">Volver a El contenedor perdido</a>')
- for(const b of document.querySelectorAll('[data-site]'))b.onclick=()=>{checkpoint=-1;place(+b.dataset.site,+b.dataset.site===6?false:aerial);dialog.close()}
+ for(const b of document.querySelectorAll('[data-site]'))b.onclick=()=>{checkpoint=-1;cruise=false;place(+b.dataset.site,+b.dataset.site>=6?false:aerial);dialog.close()}
 }
 $('#help').onclick=()=>{
  menu('<small>Distrito piloto · 3 km²</small><h2>Explora el centro</h2><p>Muévete con WASD, las flechas o el joystick. Arrastra para girar y usa la rueda para acercar la vista aérea. Pulsa V para bajar a la calle o volver al aire.</p><p>B cambia de vehículo. Mayús acelera, Espacio salta, C derrapa y F o X hacen trucos. En móvil toca Turbo para mantenerlo activo.</p><p>El reto de Carral te guía con una línea verde. Recorre los cinco puntos en orden y calcula el desnivel.</p><button id="tilt">'+(mobile.enabled?'Desactivar inclinación':'Activar inclinación lateral')+'</button><button id="home">Volver a Porta do Sol</button>')
  $('#tilt').onclick=()=>{dialog.close();mobile.enabled?mobile.stop():mobile.start()}
- $('#home').onclick=()=>{dialog.close();checkpoint=-1;place(0,true)}
+ $('#home').onclick=()=>{dialog.close();checkpoint=-1;cruise=false;place(0,true)}
 }
 $('#info').onclick=e=>{
  e.preventDefault()
  menu('<small>Cartografía adaptada · ETRS89 / UTM 29N</small><h2>Vigo real</h2><p>Fuente de los datos: <a href="https://datos.vigo.org/" target="_blank" rel="noopener">Ayuntamiento de Vigo</a>. Edificios 3D en vectorial (24/04/2026), Viais de Vigo (02/10/2018) e inventario viario (15/06/2026).</p><p>Ortofotos PNOA-MA © IGN–CNIG (vuelo de septiembre de 2023 en Porta do Sol). MDT02 y MDT25 © IGN–CNIG. <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>.</p><p>Recorte y reproyección para el juego. Fachadas interpretadas a partir de fotos de Wikimedia Commons. Cubiertas interpoladas cerca de Porta do Sol con MDSnE025 LiDAR © IGN–CNIG, planas en el resto. Terreno suavizado. Las cotas son aproximadas. El mapa no sirve para navegación real.</p>')
 }
 $('#mode').onclick=()=>{if(checkpoint>=0)return notice('Sal del reto para volar');view(!aerial)}
-$('#ride').onclick=()=>{if(!m.ground)return;ride=!ride;if(aerial)view(false);$('#ride').textContent=ride?'A pie · B':'Bici · B'}
+$('#ride').onclick=()=>{if(checkpoint>=0&&route===walk)return notice('Este recorrido se hace a pie');if(!m.ground)return;ride=!ride;if(aerial)view(false);$('#ride').textContent=ride?'A pie · B':'Bici · B'}
 $('#sprint').onclick=()=>{fast=!fast;$('#sprint').classList.toggle('gold',fast)}
 $('#jump').onclick=()=>{if(!aerial)m.jump=.18}
 let guide=1,cruise=false
 $('#guided').onclick=()=>{cruise=!cruise}
 $('#route').onclick=()=>{
  if(checkpoint>=0){checkpoint=-1;cruise=false;notice('Recorrido libre');return}
- place(0,false);checkpoint=0;guide=1;cruise=false;notice('Mantén W o toca Avanzar para seguir la línea verde')
+ menu('<small>Misiones · Vigo real</small><h2>Elige tu ruta</h2><button class="gold" id="startSol">Luces de Porta do Sol · Radicales</button><button id="startCarral">Bajada de Carral · Notación científica</button><p>En la campaña también puedes jugar a <a href="Vigo.html">El contenedor perdido y Órbita</a>.</p>')
+ if(unlocked){
+  $('section').insertAdjacentHTML('beforeend','<small>Clave guardada · SOL-3R</small><button id="light">'+(dusk?'Volver al día':'Ver el atardecer')+'</button>')
+  $('#light').onclick=()=>{lighting(!dusk);dialog.close()}
+ }
+ $('#startSol').onclick=()=>{
+  menu('<small>Radicales · A pie</small><h2>Luces de Porta do Sol</h2><p>Diseña la iluminación de la plaza. Revisa tres medidas antes de encender las luces.</p><p>√(9 × 2) = 3√2. Para una diagonal usa Pitágoras. Con la misma raíz, suma los coeficientes.</p><p>Sigue la línea verde hasta las terrazas, O Sireno y las escaleras. Mantén W o toca Avanzar en cada tramo.</p><button id="goSol" class="gold">Empezar a pie</button>')
+  $('#goSol').onclick=()=>{
+   dialog.close();setupRoute(true);lighting(false);seed=nextSeed();ride=false;$('#ride').textContent='Bici · B'
+   place(0,false);pos.set(-155,elevation(-155,114),114);yaw=-1.64
+   checkpoint=0;guide=1;cruise=false;nextMap=0
+  }
+ }
+ $('#startCarral').onclick=()=>{
+ dialog.close();setupRoute(false);place(0,false);checkpoint=0;guide=1;cruise=false;notice('Mantén W o toca Avanzar para seguir la línea verde')
+ }
+}
+function puzzle(){
+ cruise=false
+ m.vx=m.vz=0
+ const {title,problem,hint,why,choices}=solPuzzle(checkpoint,seed)
+ const shuffled=[0,1,2]
+ for(let j=2;j>0;j--){
+  const k=Math.floor(Math.random()*(j+1))
+  ;[shuffled[j],shuffled[k]]=[shuffled[k],shuffled[j]]
+ }
+ menu('<small>Luces de Porta do Sol · '+(checkpoint+1)+' / 3</small><h2>'+title+'</h2><p>'+problem+'</p>'+shuffled.map(i=>'<button data-answer="'+i+'">'+choices[i]+' m</button>').join('')+'<details><summary>Repasar la regla</summary><p>'+hint+'</p></details><p id="feedback" aria-live="polite"></p><button id="quit">Salir de la misión</button>')
+ $('#quit').onclick=()=>{checkpoint=-1;dialog.close()}
+ for(const o of document.querySelectorAll('[data-answer]'))o.onclick=()=>{
+  if(+o.dataset.answer!==0){$('#feedback').textContent=hint;return}
+  guide=controls[checkpoint]+1
+  checkpoint++
+  const end=checkpoint===controls.length
+  if(end){
+   checkpoint=-1;sol.light(true);unlocked=true;lighting(true)
+   try{localStorage.setItem('vigo-sol-key','SOL-3R')}catch{}
+  }
+  menu('<small>Medida verificada</small><h2>'+(end?'¡Plaza iluminada!':'¡Correcto!')+'</h2><p>'+why+' m</p>'+(end?'<p>Clave de exploración <b>SOL-3R</b></p>':'<p>Siguiente parada · '+(checkpoint===1?'O Sireno':'Sube por las escaleras mecánicas')+'</p>')+'<button id="continue" class="gold">'+(end?'Ver la plaza':'Continuar')+'</button>')
+  $('#continue').onclick=()=>{dialog.close();if(end)place(7,false)}
+ }
 }
 function question(){
  checkpoint=-1
@@ -127,12 +186,12 @@ function travel(p,m,dt){
   const k='v'+axis,d=m[k]*dt,old=p[axis]
   if(!d)continue
   p[axis]+=d+.42*Math.sign(d)
-  if(!allowed(p.x,p.z)||Math.hypot(p.x+135,p.z-121)<1.4){
+  if(!allowed(p.x,p.z)||sol.blocked(p.x,p.z,p.y)){
    p[axis]=old;m.wall=.13;m.wallX=axis==='x'?-Math.sign(d):0;m.wallZ=axis==='z'?-Math.sign(d):0;m[k]=0
   }else p[axis]=old+d
  }
 }
-const terrain=(x,z)=>({h:elevation(x,z)})
+const terrain=(x,z)=>({h:elevation(x,z)+(sol.lane(x,z).on?.2:0)})
 const down=(...k)=>Number(k.some(a=>keys.has(a)))
 function move(dt){
  yaw+=(down('KeyQ')-down('KeyR'))*dt*2
@@ -152,6 +211,12 @@ function move(dt){
    yaw+=Math.atan2(Math.sin(heading-yaw),Math.cos(heading-yaw))*(1-Math.exp(-dt*5))
   }
   tick(m,pos,{x,z,ride,yaw:heading,sprint,drift:down('KeyC'),travel,terrain},dt,[],(name,pts)=>notice(name+(pts?' +'+pts:'')))
+  const lane=sol.lane(pos.x,pos.z)
+  if(lane.on&&m.ground&&!ride){
+   const [u,v]=axis(lane.s+dt*1.4)
+   pos.x=u+lane.r*.898;pos.z=v+lane.r*.44
+   pos.y=terrain(pos.x,pos.z).h
+  }
   if(Math.hypot(m.vx,m.vz)>.5&&!drag)pitch+=(.66-pitch)*(1-Math.exp(-dt*4))
   phase+=Math.hypot(m.vx,m.vz)*dt*(ride?1.1:2.16)
  }
@@ -165,16 +230,16 @@ function draw(){
   camera.position.set(pos.x+sn*distance,pos.y+range*Math.sin(pitch),pos.z+cs*distance)
   camera.lookAt(pos)
  }else{
-  const h=elevation(pos.x,pos.z),slope=Math.atan((elevation(pos.x-Math.sin(m.angle),pos.z-Math.cos(m.angle))-elevation(pos.x+Math.sin(m.angle),pos.z+Math.cos(m.angle)))/2)
+  const h=terrain(pos.x,pos.z).h,slope=Math.atan((elevation(pos.x-Math.sin(m.angle),pos.z-Math.cos(m.angle))-elevation(pos.x+Math.sin(m.angle),pos.z+Math.cos(m.angle)))/2)
   hero.animate(phase,Math.min(1,speed/3),ride,m.ground?0:.55,Math.sin(m.land/.18*Math.PI))
   hero.rotation.set(m.flip+m.tilt+(ride&&m.ground?slope:0),m.angle+m.spin,m.bank,'YXZ')
   hero.position.copy(pos);hero.position.y+=1-Math.cos(m.flip)
   bike.position.copy(hero.position);bike.rotation.copy(hero.rotation)
   shadow.position.set(pos.x,h+.08,pos.z)
-  let d=ride?6.6:5.4
+  let d=sol.lane(pos.x,pos.z).on?3.2:ride?6.6:5.4
   for(let s=.5;s<d;s+=.2)if(occupied(pos.x+sn*s,pos.z+cs*s)){d=Math.max(.35,s-.32);break}
   const x=pos.x+sn*d,z=pos.z+cs*d
-  camera.position.set(x,Math.max(pos.y+2+d*.27,elevation(x,z)+1.4),z)
+  camera.position.set(x,Math.max(pos.y+(sol.lane(pos.x,pos.z).on?1.45:2)+d*.27,elevation(x,z)+1.4),z)
   camera.lookAt(pos.x-sn*3,pos.y+1.38+(pitch-.66)*6,pos.z-cs*3)
   if(d<1.6)hero.visible=bike.visible=false
  }
@@ -183,12 +248,14 @@ function draw(){
   const [x,z]=route[controls[checkpoint]],h=elevation(x,z)
   flag.position.set(x,h+3+Math.sin(clock*3)*.33,z);flag.rotation.y=clock*2
   targetRing.position.set(x,h+.2,z);targetRing.rotation.x=-Math.PI/2
-  if(!aerial&&Math.hypot(pos.x-x,pos.z-z)<5){
+  if(!aerial&&Math.hypot(pos.x-x,pos.z-z)<(route===walk?2.8:5)){
+   if(route===walk){puzzle();return}
    guide=controls[checkpoint]+1;checkpoint++
    if(checkpoint===controls.length)question()
    else notice('Punto '+checkpoint+' / 5 · Sigue bajando')
   }
  }
+ sol.animate(clock,pos)
  gl.render(scene,camera)
 }
 const g=$('#map').getContext('2d')
@@ -197,8 +264,8 @@ function hud(){
  const h=Math.round(elevation(pos.x,pos.z))
  $('#street').textContent=nearest(pos.x,pos.z)
  $('#stats').textContent='Cota '+h+' m · '+(aerial?'Vista aérea':(ride?'BMX':'A pie')+' · '+Math.round(Math.hypot(m.vx,m.vz)*3.6)+' km/h')
- $('#zone').textContent=checkpoint<0?'Vigo real · 3 km²':'Carral · '+checkpoint+' / 5'
- $('#route').textContent=checkpoint<0?'Reto · Carral':'Salir del reto'
+ $('#zone').textContent=checkpoint<0?'Vigo real · 3 km²':route===walk?'Luces · '+checkpoint+' / 3':'Carral · '+checkpoint+' / 5'
+ $('#route').textContent=checkpoint<0?'Misiones':'Salir del reto'
  const s=aerial?.65:2.2
  g.fillStyle='#20637c';g.fillRect(0,0,360,360)
  g.save();g.translate(180,180);g.rotate(yaw);g.scale(s,s);g.translate(-pos.x,-pos.z)
@@ -218,6 +285,7 @@ function hud(){
  g.restore();g.fillStyle='white';g.strokeStyle='#09254b';g.lineWidth=4;g.beginPath();g.moveTo(180,154);g.lineTo(198,199);g.lineTo(180,192);g.lineTo(162,199);g.closePath();g.stroke();g.fill()
 }
 place(0,true)
+range=118;pitch=.79
 function frame(t){
  requestAnimationFrame(frame)
  let dt=Math.min(.09,(t-previous)/1000);previous=t

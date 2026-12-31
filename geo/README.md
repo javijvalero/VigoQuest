@@ -4,9 +4,17 @@ Abre [VigoReal.html](../VigoReal.html) en Chrome o Edge con WebGL 2. La descarga
 
 ## Recorrido
 
-Selecciona «Lugares» para saltar entre siete puntos. Arrastra para girar, usa la rueda para acercar la vista y V para alternar aire y calle. Usa WASD o joystick, B para montar en bici, Espacio para saltar, C para derrapar, F y X para hacer trucos. El botón ? permite activar la inclinación.
+Selecciona «Lugares» para saltar entre diez puntos. Arrastra para girar, usa la rueda para acercar la vista y V para alternar aire y calle. Usa WASD o joystick, B para montar en bici, Espacio para saltar, C para derrapar, F y X para hacer trucos. El botón ? permite activar la inclinación.
 
-«Reto · Carral» comienza en Porta do Sol. Mantén W o pulsa Avanzar. El avance recto orienta al jugador hacia el siguiente tramo. Puedes cambiar de dirección manualmente. Baja por los cinco controles hasta Montero Ríos. El ejercicio utiliza las cotas del modelo redondeadas al metro y pide expresar el desnivel en notación científica cambiando de unidad. La clave es local y no se sincroniza con la campaña.
+«Misiones → Bajada de Carral» comienza en Porta do Sol. Mantén W o pulsa Avanzar. El avance recto orienta al jugador hacia el siguiente tramo. Puedes cambiar de dirección manualmente. Baja por los cinco controles hasta Montero Ríos. El ejercicio utiliza las cotas del modelo redondeadas al metro y pide expresar el desnivel en notación científica cambiando de unidad. La clave es local y no se sincroniza con la campaña.
+
+## Luces de Porta do Sol
+
+En Misiones selecciona Luces de Porta do Sol y pulsa Empezar a pie. Avanza con W o Avanzar después de cada prueba. Las tres paradas trabajan el lado de un cuadrado, la diagonal y la suma de radicales. Las medidas del proyecto son ficticias. Hay 48 combinaciones de valores. La clave y la última variante se guardan en el navegador cuando permite almacenamiento local. En Misiones puedes recuperar la clave y alternar día y atardecer tras resolver los tres ejercicios.
+
+Lugares permite visitar directamente O Sireno, las terrazas y Segunda República. Las escaleras transportan al personaje a pie. Los tramos siguen el terreno suavizado. El modelo interpreta [los dos tramos de Segunda República](https://cadenaser.com/emisora/2018/01/09/radio_vigo/1515514073_569758.html), la [ubicación de O Sireno](https://commons.wikimedia.org/wiki/Category:O_Sereo), los [bancos de la plaza](https://www.elespanol.com/treintayseis/vigo/20230511/puerta-sol-vigo-continua-transformacion-instalacion-nuevos-bancos/762924196_0.html) y las fotos de referencia. La figura, las dimensiones, los comercios, la iluminación y la colocación del mobiliario son recreaciones aproximadas.
+
+Ejecuta node geo/prueba-sol.cjs para probar las tres paradas, los reintentos, la recompensa y la variación de preguntas.
 
 ## Procedencia
 
