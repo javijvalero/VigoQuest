@@ -53,7 +53,7 @@ function show(m,html,phone=false){
 function close(){mode='';hud.hidden=false;overlay.hidden=true;overlay.innerHTML='';last=performance.now()}
 function phone(){
  show('phone','<small>Vigo Connect · 4.º ESO</small><h2>Mi móvil</h2><p>Leo · '+(state.stage?'Sigue el marcador amarillo. Necesito el albarán en el muelle.':'¡Ven a Porta do Sol! Hemos perdido la pista de un contenedor.')+'</p>'+
- btn('controls','Controles · '+(mobile.enabled?'Inclinación':'Joystick'),'wide')+btn('practice','★  Freestyle · '+(state.record||0)+' pts','wide')+btn('route','↗  Misión · '+(state.pending?'Retomar prueba':titles[state.stage]),'wide')+btn('arcroute','↗  Recreativos · ÓRBITA','wide')+
+ '<p><a style="color:#ffcb54;font-weight:bold" href="VigoReal.html">Explorar Vigo real &rarr; Porta do Sol</a></p>'+btn('controls','Controles · '+(mobile.enabled?'Inclinación':'Joystick'),'wide')+btn('practice','★  Freestyle · '+(state.record||0)+' pts','wide')+btn('route','↗  Misión · '+(state.pending?'Retomar prueba':titles[state.stage]),'wide')+btn('arcroute','↗  Recreativos · ÓRBITA','wide')+
  '<p><b>Academia · Números reales</b></p>'+questions.map((q,i)=>btn('read'+i,'0'+(i+1)+'  '+q.title,'wide')).join('')+
  '<p>Créditos · '+state.coins+'<br>Entregas · '+state.codes.length+'</p><small>Mis claves</small><p>'+[...state.codes,state.arcade?'ORI-REAL-510':''].filter(Boolean).join(' · ').concat(!state.codes.length&&!state.arcade?'Completa una entrega o la recreativa.':'')+'</p>'+
  (storage?'':'<p>Guardado local no disponible.</p>')+btn('reset','Regresar a la plaza','wide'),true)

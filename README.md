@@ -1,5 +1,9 @@
 # Vigo Quest · Matemáticas de 4.º de ESO
 
+[Jugar a Vigo real](https://javijvalero.github.io/VigoQuest/VigoReal.html) · [Cartografía, LiDAR y recorrido](geo/README.md)
+
+En Lugares, elige Edificio Simeón y arrastra para mirar alrededor. Reto · Carral inicia la bajada en bici con un ejercicio de notación científica.
+
 [Guía de la ciudad y controles para móvil](VIGO.md)
 
 Abre index.html en un navegador con WebGL 2. Habla con Leo en Porta do Sol para iniciar el encargo. Resuelve tres problemas de números reales y supera dos pruebas de parkour y BMX para recuperar el albarán. El resultado de las potencias determina qué acrobacia debes realizar. El progreso se guarda localmente.

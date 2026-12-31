@@ -1,2 +1,5 @@
 node_modules/
 prueba*.png
+geo/cache/
+geo/__pycache__/
+/geo/referencias/*.jpg

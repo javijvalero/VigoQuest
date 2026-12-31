@@ -33,7 +33,8 @@ const angleDiff=(to,from)=>Math.atan2(Math.sin(to-from),Math.cos(to-from))
 export function tick(m,p,input,dt,walls,award){
  const {ride,x,z,yaw,sprint,drift}=input
  const cs=Math.cos(yaw),sn=Math.sin(yaw),mag=Math.hypot(x,z)
- const speed=Math.hypot(m.vx,m.vz),before=floor(p.x,p.z)
+ const ground=input.terrain||floor
+ const speed=Math.hypot(m.vx,m.vz),before=ground(p.x,p.z)
  const max=(ride?9+5*sprint:4.7+3*sprint)+(m.boost>0?5:0)
  const tx=(cs*x+sn*z)/Math.max(1,mag)*max,tz=(cs*z-sn*x)/Math.max(1,mag)*max
  const steer=mag?Math.atan2(-tx,-tz):m.angle
@@ -64,6 +65,8 @@ export function tick(m,p,input,dt,walls,award){
  const nextAngle=sliding?steer:Math.atan2(-m.vx,-m.vz)
  if(speed>.25)m.angle+=angleDiff(nextAngle,m.angle)*(1-Math.exp(-dt*13))
  const oldY=p.y
+ if(input.travel)input.travel(p,m,dt)
+ else {
  p.x+=m.vx*dt;p.z+=m.vz*dt
  if(Math.abs(p.x)>14&&p.z> -23){
   if(Math.abs(p.x-m.vx*dt)<=14.00001){p.x=Math.sign(p.x)*14;m.vx=0}
@@ -94,7 +97,8 @@ export function tick(m,p,input,dt,walls,award){
   if(u>0&&u<r.length&&across(r,p.x,p.z)<r.width/2&&oldY+.2<r.h*u/r.length)
    collide(r.x,r.z,(r.dx?r.length:r.width)/2,(r.dz?r.length:r.width)/2,.01)
  }
- const surface=floor(p.x,p.z),r=before.ramp
+ }
+ const surface=ground(p.x,p.z),r=before.ramp
  if(m.ground&&r&&!surface.ramp&&along(r,p.x,p.z)>r.length){
   const forward=m.vx*r.dx+m.vz*r.dz
   if(forward>3){

@@ -6,7 +6,9 @@
   },
   "scripts": {
     "build": "node build.cjs",
-    "test": "node prueba-fisica.js && node prueba-freestyle.cjs && node prueba-movil.cjs && node prueba-vigo.cjs && node test.cjs"
+    "test": "node prueba-fisica.js && node prueba-freestyle.cjs && node prueba-movil.cjs && node prueba-vigo.cjs && node test.cjs",
+    "build:geo": "python geo/prepare.py && node geo/build.cjs",
+    "test:geo": "node geo/smoke.cjs"
   },
   "type": "module"
 }

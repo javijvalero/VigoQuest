@@ -1,0 +1,6 @@
+requests
+numpy
+Pillow
+pyproj
+scipy
+shapely>=2.1
